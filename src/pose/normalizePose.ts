@@ -57,7 +57,9 @@ export const getPoseInput = (
   const neutralHandsY = calibration?.handsY ?? wristY
 
   const centerX = (shoulderCenterX + hipCenterX) * 0.5
-  const lateralLean = (centerX - neutralCenter) / neutralTorso
+  // Camera preview is mirrored for a selfie view, so invert the raw x delta
+  // to keep "lean left => move left" consistent with what the player sees.
+  const lateralLean = (neutralCenter - centerX) / neutralTorso
   const handsRaised =
     wristY < neutralShoulderY - POSE_CONFIG.handsUpThreshold * neutralTorso ||
     wristY < neutralHandsY - 0.06
